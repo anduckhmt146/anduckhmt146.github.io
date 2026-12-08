@@ -96,7 +96,7 @@ It's a space where my knowledge and opinions come together, offering perspective
 
 # 6. Contact
 
-- **Facebook:** [https://www.facebook.com/anduckhmt146/](https://www.facebook.com/anduckhmt146/)
+- **Facebook:** [https://www.facebook.com/anduckhmt1406/](https://www.facebook.com/anduckhmt1406/)
 
 - **GitHub:** [https://github.com/anduckhmt146](https://github.com/anduckhmt146)
 
