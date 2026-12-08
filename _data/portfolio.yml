@@ -1,0 +1,186 @@
+# Content for /portfolio/ (edit here, the layout lives in portfolio.html)
+email: anduckhmt146.se.work@gmail.com
+summary: Backend Software Engineer in Ho Chi Minh City with 3 years of experience building distributed systems, data pipelines and high-throughput platforms at Axon and Zalopay.
+
+stats:
+  - { value: "20M+", label: "reports supported by a submission state machine" }
+  - { value: "10K+", label: "requests per second on a tracking platform" }
+  - { value: "<10 ms", label: "deep link redirect latency" }
+  - { value: "200+", label: "mini apps served" }
+
+# The journey, latest first, grouped by domain.
+journey:
+  - id: orchestrator
+    portrait: An_Axon.png
+    short: Orchestrator
+    place: Axon
+    title: Orchestrator Machine
+    role: Software Engineer, Integration Team
+    period: Mar 2026 – Present
+    color: "#fb7185"
+    story: "Data ingestion and egress between Axon RMS and external systems."
+    projects:
+      - name: Submission State Machine
+        desc: Police report submission lifecycles across 205 agencies and 26 U.S. state portals, with 4M+ submissions and a zero-downtime backfill.
+        flow: [Report, State machine, Temporal workers, State portals]
+        tags: [Temporal, Idempotency, Pagination]
+      - name: Compliance Ingestion
+        desc: Generic endpoint for multiple report types, driven by document finalization events.
+        flow: [Document DB, Debezium CDC, Kafka, Submission service]
+        tags: [Debezium, Kafka, CDC]
+      - name: UCAD Integration
+        desc: Brings Unified-CAD incident data into RMS, with retries, jittered backpressure and queue-depth alerts.
+        flow: [Poll scheduler, Ingest, Liquid transform, RMS]
+        tags: [Integration, Liquid, Monitoring]
+
+  - id: marketing
+    portrait: An_Zalopay.png
+    short: Marketing
+    place: Zalopay
+    title: Marketing Solution
+    role: Associate and Middle Software Engineer
+    period: Apr 2024 – Mar 2026
+    color: "#a78bfa"
+    story: "Deep linking and event tracking for social and advertising campaigns."
+    projects:
+      - name: Tracking Advertising Hub
+        desc: User behavior tracking at 10,000+ RPS, feeding GA4, Appsflyer, TikTok and Meta conversion APIs.
+        flow: [Events, Kafka, Go worker pool, Ad APIs]
+        tags: [Golang, Kafka, Concurrency]
+      - name: Onelink
+        desc: Deep linking for 200+ mini apps and 1,000+ social campaigns, with redirects under 10 ms.
+        flow: [Click, Redis cache, Redirect, Kafka analytics]
+        tags: [Golang, Redis, Kafka]
+
+  - id: abtesting
+    short: A/B Testing
+    place: Zalopay
+    title: A/B Testing Platform
+    role: Associate Software Engineer
+    period: Apr 2024 – Aug 2025
+    color: "#38bdf8"
+    story: "Controlled experiments and gradual rollouts."
+    projects:
+      - name: A/B Testing Platform
+        desc: Feature flags and traffic segmentation with gradual rollouts from 1% to 100%.
+        flow: [User, Segment, Weighted round-robin, Variant]
+        tags: [Feature flags, Experimentation]
+
+  - id: miniapp
+    short: Mini App
+    place: Zalopay
+    title: Mini App Platform
+    role: Fresher to Middle Software Engineer
+    period: Jan 2024 – Sep 2025
+    color: "#4fd1a5"
+    story: "The platform for 200+ mini apps. Joined as one of 15 freshers selected from 3,000+ applicants."
+    projects:
+      - name: Scan AI
+        when: 🏆 Sep 2025 · Top 2, Zalopay Hackathon
+        desc: Image-based search that recommends relevant items across mini apps and brand partners.
+        photos:
+          - { src: ZalopayHackathon.png, width: 800, height: 600, show: 420, caption: "1st Runner Up, Zalopay Hackathon", alt: "Team on stage with the 1st Runner Up board at Zalopay Hackathon 2025" }
+        flow: [Photo, CLIP embedding, Qdrant search, Top-K items]
+        tags: [Python, Flask, Qdrant]
+      - name: Mini App Platform
+        desc: REST and gRPC APIs in Go for 200+ mini apps, plus an internal management platform with access control.
+        flow: [Mini apps, REST / gRPC, RBAC, Config]
+        tags: [Golang, gRPC, RBAC]
+
+  - id: hcmut
+    short: HCMUT
+    place: HCMUT
+    title: University
+    role: Computer Science, Honors Program (Software Engineering)
+    period: Sep 2020 – Sep 2024
+    color: "#f7b955"
+    story: "GPA 3.85/4.0, a thesis and hackathons."
+    projects:
+      - name: EduRPA
+        when: 🎓 Thesis, 9.5/10 · Sep 2023 – Jun 2024
+        logo: EduRPA.png
+        desc: A PaaS that converts BPMN-designed processes into robot automation code.
+        points:
+          - CI/CD with GitHub Actions, deployed to Amazon ECS.
+          - Robot performance monitoring with analytics logs and AWS CloudWatch.
+          - Pre-trained OCR models for automatic grading of fill-in-the-blank answers in Vietnamese exams.
+        flow: [BPMN design, Robot code, Run on AWS, Monitor]
+        tags: [TypeScript, NestJS, MySQL, AWS]
+      - name: The JamGuardians
+        when: 🏆 Oct 2023 · Top 8, NAB AWS Security Jam
+        desc: Solved AWS security challenges, ranking in the top 8 of 30+ teams.
+        photos:
+          - { src: NABHackathon.png, width: 1920, height: 1095, show: 560, caption: "JamGuardians, 8th place", alt: "AWS Jam challenge map showing HCMUT JamGuardians in 8th place" }
+        tags: [AWS, IAM, KMS, VPC, Lambda]
+      - name: Pollunite
+        when: 🏆 Mar – Apr 2023 · Top 4, GDSC Hackathon Vietnam
+        logo: Polunite.png
+        desc: A mobile app that encourages people to volunteer to keep their area clean. Users earn vouchers and share their actions on an in-app social network. Selected from 110 registrations and 50 project ideas.
+        photos:
+          - { src: GDSCHackathon.png, width: 480, height: 360, show: 260, side: true, caption: "BDC Homie, 2023", alt: "Team BDC Homie with the GDSC Hackathon 2023 consolation prize" }
+        flow: [Volunteer, Clean up, Share, Earn vouchers]
+        tags: [React Native, TypeScript, Firebase, Google Maps]
+      - name: Hear4You
+        when: 🏆 Mar 2023 · Top 4, CSE atWare Minithon
+        logo: Hear4You.png
+        desc: 'A "podcast paradise for healing", built for the theme Healing with the slogan "I hear you, I heal you".'
+        photos:
+          - { src: Hear4YouTeam.png, width: 480, height: 320, show: 260, side: true, caption: "atWare Minithon", alt: "Team receiving gifts at the CSE atWare Minithon" }
+        tags: [React Native, Expo AV, Firebase]
+
+pets:
+  - group: Pinned
+    repos:
+      - { name: Pollunite, lang: TypeScript, desc: "Top 4 GDSC Hackathon Vietnam 2023, team BDC Homie." }
+      - { name: edu-rpa-backend, owner: edu-rpa, lang: TypeScript, desc: "My thesis: backend for creating and sharing RPA workflows." }
+      - { name: similarity-search, owner: dirtyg2120, lang: Python, desc: "Similarity search project (archived)." }
+      - { name: Research-Documents-BK, lang: Docs, desc: "Research notes from my Computer Science studies." }
+      - { name: Tic-tac-toe, lang: JavaScript, desc: "Play tic-tac-toe against an AI bot." }
+      - { name: Hear4You, lang: JavaScript, desc: "Top 4 CSE atWare Minithon 2023, team Deadlython." }
+
+skills:
+  - { name: "Languages & Frameworks", items: [Golang, Python, Java, JavaScript, TypeScript, ReactJS, React Native] }
+  - { name: "Systems & Infrastructure", items: [Distributed Systems, Microservices, System Design, MySQL, Redis, Kafka, Object Storage, CDN] }
+  - { name: "Observability", items: [Prometheus, Grafana, Jaeger, Splunk, Datadog] }
+  - { name: "Foundations", items: [Data Structures & Algorithms, Operating Systems, Networking] }
+
+
+# Logos for tech names: `img` is a file in images/tech, `fa` is a Font Awesome icon.
+# `invert` turns a black logo white for the dark theme.
+logos:
+  Golang: { img: go.svg }
+  Python: { img: python.svg }
+  Java: { img: java.svg }
+  JavaScript: { img: javascript.svg }
+  TypeScript: { img: typescript.svg }
+  ReactJS: { img: react.svg }
+  React Native: { img: react.svg }
+  MySQL: { img: mysql.svg }
+  Redis: { img: redis.svg }
+  Kafka: { img: kafka.svg, invert: true }
+  Prometheus: { img: prometheus.svg }
+  Grafana: { img: grafana.svg }
+  Jaeger: { img: jaeger.svg, invert: true }
+  Splunk: { img: splunk.svg, invert: true }
+  Datadog: { img: datadog.svg, invert: true }
+  Distributed Systems: { fa: "fa-solid fa-network-wired" }
+  Microservices: { fa: "fa-solid fa-cubes" }
+  System Design: { fa: "fa-solid fa-diagram-project" }
+  Object Storage: { fa: "fa-solid fa-box-archive" }
+  CDN: { fa: "fa-solid fa-globe" }
+  Data Structures & Algorithms: { fa: "fa-solid fa-code-branch" }
+  Operating Systems: { fa: "fa-solid fa-microchip" }
+  Networking: { fa: "fa-solid fa-ethernet" }
+
+education:
+  school: Ho Chi Minh City University of Technology (HCMUT)
+  degree: Bachelor of Computer Science, Honors Program (Software Engineering)
+  period: Sep 2020 – Sep 2024
+  photos:
+    - { src: An_Graduate.png, width: 984, height: 652, show: 560, caption: "Graduation ceremony, Nov 2024", alt: "Receiving the degree on stage at the HCMUT Honors Program graduation ceremony" }
+    - { src: honors-program.png, width: 978, height: 930, show: 480, caption: "Honors Program degree, Sep 2024", alt: "Honors Program bachelor's degree certificate from the University of Technology" }
+  facts:
+    - { value: "3.85/4.0", label: "GPA, graduated Very Good" }
+    - { value: "9.5/10", label: "Thesis: EduRPA Platform" }
+    - { value: "860/990", label: "TOEIC Listening & Reading" }
+    - { value: "300/400", label: "TOEIC Speaking & Writing" }

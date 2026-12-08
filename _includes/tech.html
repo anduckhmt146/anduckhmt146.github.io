@@ -1,0 +1,1 @@
+{% assign logo = site.data.portfolio.logos[include.name] %}<span class="pf-tech">{% if logo.img %}<img src="{{ site.baseurl }}/images/tech/{{ logo.img }}" alt=""{% if logo.invert %} class="is-inverted"{% endif %}>{% elsif logo.fa %}<i class="{{ logo.fa }}" aria-hidden="true"></i>{% endif %}{{ include.name | escape }}</span>

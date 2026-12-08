@@ -11,6 +11,7 @@ permalink: /
   <p class="hero__sub">Notes on system design, coding patterns, and thinking clearly, to become an articulate engineer.</p>
   <div class="hero__cta">
     <a class="btn btn--primary" href="{{ site.baseurl }}/categories/system-design-notes">Read system design notes</a>
+    <a class="btn" href="{{ site.baseurl }}/portfolio/">View portfolio</a>
     <a class="btn" href="#about">About me ↓</a>
   </div>
 </section>

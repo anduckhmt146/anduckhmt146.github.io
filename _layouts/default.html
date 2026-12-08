@@ -15,7 +15,7 @@
   <body>
     {% include header.html %}
 
-    {% unless page.layout == 'post' or page.permalink == '/' %}
+    {% unless page.layout == 'post' or page.permalink == '/' or page.permalink == '/portfolio/' %}
     <div class="tagline">Innovation based on Principles, be a high-contextual thinker and an articulate engineer</div>
     {% endunless %}
 

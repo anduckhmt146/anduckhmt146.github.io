@@ -11,6 +11,7 @@
   </div>
   <nav id="main-nav" class="main-nav" aria-label="Main">
     <a class="nav-top" href="{{ site.baseurl }}/" data-match="/"><i class="fa-solid fa-user"></i>About</a>
+    <a class="nav-top" href="{{ site.baseurl }}/portfolio/" data-match="/portfolio"><i class="fa-solid fa-briefcase"></i>Portfolio</a>
     {% for group in site.data.topics %}
     <div class="nav-group">
       <button class="nav-top nav-group__btn" type="button" aria-expanded="false" aria-haspopup="true"><i class="{{ group.icon }}"></i>{{ group.name }}<i class="fa-solid fa-chevron-down caret"></i></button>

@@ -1,0 +1,124 @@
+---
+layout: default
+title: Portfolio
+permalink: /portfolio/
+---
+{% assign p = site.data.portfolio %}
+{% assign gh = site.footer-links.github %}
+<div class="pf">
+  <section class="pf-hero">
+    <p class="pf-kicker">My engineering journey · now → 2020</p>
+    <h1>What I've been<br><span>building</span>.</h1>
+    <p>{{ p.summary }}</p>
+    <div class="pf-cta">
+      <a class="btn btn--primary" href="#orchestrator">Start the journey ↓</a>
+      <a class="btn" href="{{ site.baseurl }}/images/Backend_Software_Engineer_Nguyen_Duc_An.pdf" target="_blank" rel="noopener">CV</a>
+      <a class="btn" href="https://github.com/{{ gh }}" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="mailto:{{ p.email }}">Email</a>
+    </div>
+    <ul class="pf-stats">
+      {% for s in p.stats %}<li><strong>{{ s.value | escape }}</strong><span>{{ s.label }}</span></li>{% endfor %}
+    </ul>
+  </section>
+
+  <nav class="pf-map" aria-label="Journey stops">
+    {% for c in p.journey %}<a href="#{{ c.id }}" style="--c: {{ c.color }}"><i></i>{{ c.short | default: c.place }}<small>{{ c.period | slice: 4, 4 }}</small></a>{% endfor %}
+    <a href="#education" style="--c: #f7b955"><i></i>Education<small>2020</small></a>
+    <a href="#pets" style="--c: #e5e7eb"><i></i>Pet projects<small>always</small></a>
+  </nav>
+
+  <div class="pf-route">
+    <div class="pf-line" aria-hidden="true"><span></span></div>
+    {% for c in p.journey %}
+    <section class="pf-stop" id="{{ c.id }}" style="--c: {{ c.color }}">
+      <div class="pf-marker" aria-hidden="true">{{ forloop.index }}</div>
+      <header>
+        {% if c.portrait %}<figure class="pf-print is-side is-portrait"><img class="pf-zoom" src="{{ site.baseurl }}/images/projects/{{ c.portrait }}" width="2048" height="2048" alt="{{ site.name }} during the {{ c.place }} chapter" loading="lazy"></figure>{% endif %}
+        <p class="pf-period">{{ c.period }}{% if forloop.first %} <b>You are here</b>{% endif %}</p>
+        <h2>{{ c.title }}</h2>
+        <p class="pf-role">{{ c.place }} · {{ c.role }}</p>
+        <p>{{ c.story }}</p>
+      </header>
+      <div class="pf-projects">
+        {% for pr in c.projects %}
+        <article class="pf-card">
+          {% if pr.when %}<p class="pf-when">{{ pr.when }}</p>{% endif %}
+          {% for ph in pr.photos %}{% if ph.side %}{% include print.html photo=ph %}{% endif %}{% endfor %}
+          <h3>{% if pr.logo %}<img class="pf-logo" src="{{ site.baseurl }}/images/projects/{{ pr.logo }}" alt="" loading="lazy">{% endif %}{{ pr.name }}</h3>
+          <p>{{ pr.desc }}</p>
+          {% if pr.points %}<ul class="pf-points">{% for pt in pr.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
+          {% for ph in pr.photos %}{% unless ph.side %}{% include print.html photo=ph %}{% endunless %}{% endfor %}
+          {% if pr.flow %}<ol class="pf-flow">{% for step in pr.flow %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+          <p class="pf-tags">{% for t in pr.tags %}{% include tech.html name=t %}{% endfor %}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+
+  {% assign e = p.education %}
+  <section class="pf-edu" id="education">
+    <p class="pf-kicker">Foundations</p>
+    <h2>Education</h2>
+    <h3>{{ e.school }}</h3>
+    <p>{{ e.degree }}<br><span>{{ e.period }}</span></p>
+    <ul class="pf-stats">{% for f in e.facts %}<li><strong>{{ f.value }}</strong><span>{{ f.label | escape }}</span></li>{% endfor %}</ul>
+    {% for ph in e.photos %}{% include print.html photo=ph %}{% endfor %}
+  </section>
+
+  <section class="pf-pets" id="pets">
+    <p class="pf-kicker">Side quests</p>
+    <h2>Pet projects</h2>
+    {% for g in p.pets %}
+    <h3>{{ g.group }}</h3>
+    <div class="pf-grid">
+      {% for r in g.repos %}
+      <a class="pf-repo" data-lang="{{ r.lang }}" href="https://github.com/{{ r.owner | default: gh }}/{{ r.name }}" target="_blank" rel="noopener">
+        <strong>{{ r.name }} ↗</strong><span>{{ r.desc }}</span><em>{{ r.lang }}</em>
+      </a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="pf-kit">
+    <p class="pf-kicker">Packed along the way</p>
+    <h2>Toolkit</h2>
+    <dl>{% for g in p.skills %}<dt>{{ g.name }}</dt><dd>{% for t in g.items %}{% include tech.html name=t %}{% endfor %}</dd>{% endfor %}</dl>
+  </section>
+
+  <section class="pf-next">
+    <h2>What's next?</h2>
+    <p>I'm always happy to talk about distributed systems.</p>
+    <a class="btn btn--primary" href="mailto:{{ p.email }}">Say hello</a>
+  </section>
+</div>
+
+<script>
+(function () {
+  // Fade sections in as they scroll into view; content stays visible without JS.
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.pf-stop > header, .pf-card, .pf-repo, .pf-kit dd, .pf-next').forEach(function (el) { el.classList.add('pf-reveal'); io.observe(el); });
+  }
+  // Click a photo to enlarge it (viewerjs is loaded by the layout).
+  addEventListener('DOMContentLoaded', function () {
+    if (window.Viewer) new Viewer(document.querySelector('.pf'), { filter: function (img) { return img.classList.contains('pf-zoom'); }, navbar: false, toolbar: false, title: false });
+  });
+  var route = document.querySelector('.pf-route'), fill = route.querySelector('.pf-line span');
+  var stops = [].slice.call(route.querySelectorAll('.pf-stop'));
+  function update() {
+    var r = route.getBoundingClientRect(), mark = innerHeight * 0.6;
+    fill.style.clipPath = 'inset(0 0 ' + (1 - Math.max(0, Math.min(1, (mark - r.top) / r.height))) * 100 + '% 0)';
+    stops.forEach(function (s) { s.classList.toggle('is-reached', s.getBoundingClientRect().top < mark); });
+  }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>
