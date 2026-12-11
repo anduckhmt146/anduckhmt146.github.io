@@ -14,6 +14,7 @@ journey:
     portrait: An_Axon.png
     short: Orchestrator
     place: Axon
+    logo: axon.png
     title: Data Orchestration Platform
     role: Software Engineer, Integration Team
     period: Mar 2026 – Present
@@ -37,6 +38,7 @@ journey:
     portrait: An_Zalopay.png
     short: Marketing
     place: Zalopay
+    logo: zalopay.png
     title: Marketing Solution
     role: Associate and Middle Software Engineer
     period: Apr 2024 – Mar 2026
@@ -55,6 +57,7 @@ journey:
   - id: abtesting
     short: A/B Testing
     place: Zalopay
+    logo: zalopay.png
     title: A/B Testing Platform
     role: Associate Software Engineer
     period: Apr 2024 – Aug 2025
@@ -69,6 +72,7 @@ journey:
   - id: miniapp
     short: Mini App
     place: Zalopay
+    logo: zalopay.png
     title: Mini App Platform
     role: Fresher to Middle Software Engineer
     period: Jan 2024 – Sep 2025
@@ -90,6 +94,7 @@ journey:
   - id: hcmut
     short: HCMUT
     place: HCMUT
+    logo: hcmut.png
     title: University
     role: Computer Science, Honors Program (Software Engineering)
     period: Sep 2020 – Sep 2024

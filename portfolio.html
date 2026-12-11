@@ -23,7 +23,7 @@ permalink: /portfolio/
   </section>
 
   <nav class="pf-map" aria-label="Journey stops">
-    {% for c in p.journey %}<a href="#{{ c.id }}" style="--c: {{ c.color }}"><i></i>{{ c.short | default: c.place }}<small>{{ c.period | slice: 4, 4 }}</small></a>{% endfor %}
+    {% for c in p.journey %}<a href="#{{ c.id }}"{% if c.logo %} class="has-logo"{% endif %} style="--c: {{ c.color }}">{% if c.logo %}<img class="pf-maplogo" src="{{ site.baseurl }}/images/projects/{{ c.logo }}" alt="" width="18" height="18">{% else %}<i></i>{% endif %}{{ c.short | default: c.place }}<small>{{ c.period | slice: 4, 4 }}</small></a>{% endfor %}
     <a href="#education" style="--c: #f7b955"><i></i>Education<small>2020</small></a>
     <a href="#pets" style="--c: #e5e7eb"><i></i>Pet projects<small>always</small></a>
   </nav>
@@ -37,7 +37,7 @@ permalink: /portfolio/
         {% if c.portrait %}<figure class="pf-print is-side is-portrait"><img class="pf-zoom" src="{{ site.baseurl }}/images/projects/{{ c.portrait }}" width="2048" height="2048" alt="{{ site.name }} during the {{ c.place }} chapter" loading="lazy"></figure>{% endif %}
         <p class="pf-period">{{ c.period }}{% if forloop.first %} <b>You are here</b>{% endif %}</p>
         <h2>{{ c.title }}</h2>
-        <p class="pf-role">{{ c.place }} · {{ c.role }}</p>
+        <p class="pf-role">{% if c.logo %}<img class="pf-rolelogo" src="{{ site.baseurl }}/images/projects/{{ c.logo }}" alt="" width="22" height="22">{% endif %}{{ c.place }} · {{ c.role }}</p>
         <p>{{ c.story }}</p>
       </header>
       <div class="pf-projects">
@@ -62,7 +62,7 @@ permalink: /portfolio/
   <section class="pf-edu" id="education">
     <p class="pf-kicker">Foundations</p>
     <h2>Education</h2>
-    <h3>{{ e.school }}</h3>
+    <h3 class="pf-school"><img class="pf-rolelogo" src="{{ site.baseurl }}/images/projects/hcmut.png" alt="" width="28" height="28">{{ e.school }}</h3>
     <p>{{ e.degree }}<br><span>{{ e.period }}</span></p>
     <ul class="pf-stats">{% for f in e.facts %}<li><strong>{{ f.value }}</strong><span>{{ f.label | escape }}</span></li>{% endfor %}</ul>
     {% for ph in e.photos %}{% include print.html photo=ph %}{% endfor %}
