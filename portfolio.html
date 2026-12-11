@@ -23,9 +23,9 @@ permalink: /portfolio/
   </section>
 
   <nav class="pf-map" aria-label="Journey stops">
-    {% for c in p.journey %}<a href="#{{ c.id }}"{% if c.logo %} class="has-logo"{% endif %} style="--c: {{ c.color }}">{% if c.logo %}<img class="pf-maplogo" src="{{ site.baseurl }}/images/projects/{{ c.logo }}" alt="" width="18" height="18">{% else %}<i></i>{% endif %}{{ c.short | default: c.place }}<small>{{ c.period | slice: 4, 4 }}</small></a>{% endfor %}
-    <a href="#education" style="--c: #f7b955"><i></i>Education<small>2020</small></a>
-    <a href="#pets" style="--c: #e5e7eb"><i></i>Pet projects<small>always</small></a>
+    {% for c in p.journey %}<a href="#{{ c.id }}"{% if c.logo %} class="has-logo"{% endif %} style="--c: {{ c.color }}">{% if c.logo %}<img class="pf-maplogo" src="{{ site.baseurl }}/images/projects/{{ c.logo }}" alt="" width="18" height="18">{% else %}<i></i>{% endif %}{{ c.short | default: c.place }}{% assign pr = c.period | split: " – " %}<small>{{ pr[0] | split: " " | last }} – {{ pr[1] | split: " " | last }}</small></a>{% endfor %}
+    <a href="#education" class="has-logo" style="--c: #f7b955"><img class="pf-maplogo" src="{{ site.baseurl }}/images/projects/hcmut.png" alt="" width="18" height="18">HCMUT{% assign pr = p.education.period | split: " – " %}<small>{{ pr[0] | split: " " | last }} – {{ pr[1] | split: " " | last }}</small></a>
+    <a href="#pets" class="has-logo" style="--c: #e5e7eb"><img class="pf-maplogo" src="{{ site.baseurl }}/images/projects/github.png" alt="" width="18" height="18">Pet projects<small>always</small></a>
   </nav>
 
   <div class="pf-route">
@@ -70,7 +70,7 @@ permalink: /portfolio/
 
   <section class="pf-pets" id="pets">
     <p class="pf-kicker">Side quests</p>
-    <h2>Pet projects</h2>
+    <h2 class="pf-school"><img class="pf-rolelogo" src="{{ site.baseurl }}/images/projects/github.png" alt="" width="28" height="28">Pet projects</h2>
     {% for g in p.pets %}
     <h3>{{ g.group }}</h3>
     <div class="pf-grid">

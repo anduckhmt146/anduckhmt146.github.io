@@ -117,6 +117,8 @@ nav.pf-map { float: none; display: flex; overflow-x: auto; gap: 8px; margin: 24p
 @keyframes pf-step { 0%, 35%, 100% { background: transparent; } 12% { background: rgba(255, 255, 255, 0.14); } }
 @keyframes pf-pulse { from { box-shadow: 0 0 0 0 var(--c); } to { box-shadow: 0 0 0 10px transparent; } }
 
+.pf-pets .pf-school { display: flex; align-items: center; gap: 10px; }
+.pf-pets .pf-rolelogo { width: 28px; height: 28px; margin: 0; border-radius: 6px; object-fit: cover; }
 .pf-edu { margin-bottom: 24px;
   .pf-school { display: flex; align-items: center; gap: 10px; }
   .pf-school .pf-rolelogo { width: 28px; height: 28px; }

@@ -12,7 +12,7 @@ stats:
 journey:
   - id: orchestrator
     portrait: An_Axon.png
-    short: Orchestrator
+    short: Data Orchestration Platform
     place: Axon
     logo: axon.png
     title: Data Orchestration Platform
@@ -36,10 +36,10 @@ journey:
 
   - id: marketing
     portrait: An_Zalopay.png
-    short: Marketing
+    short: Marketing Solutions
     place: Zalopay
     logo: zalopay.png
-    title: Marketing Solution
+    title: Marketing Solutions
     role: Associate and Middle Software Engineer
     period: Apr 2024 – Mar 2026
     color: "#a78bfa"
@@ -55,7 +55,7 @@ journey:
         tags: [Golang, Redis, Kafka]
 
   - id: abtesting
-    short: A/B Testing
+    short: A/B Testing Platform
     place: Zalopay
     logo: zalopay.png
     title: A/B Testing Platform
@@ -70,7 +70,7 @@ journey:
         tags: [Feature flags, Experimentation]
 
   - id: miniapp
-    short: Mini App
+    short: Mini App Platform
     place: Zalopay
     logo: zalopay.png
     title: Mini App Platform
@@ -92,7 +92,7 @@ journey:
         tags: [Golang, gRPC, RBAC]
 
   - id: hcmut
-    short: HCMUT
+    short: University Projects
     place: HCMUT
     logo: hcmut.png
     title: University
