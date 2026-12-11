@@ -1,6 +1,6 @@
 # Content for /portfolio/ (edit here, the layout lives in portfolio.html)
 email: anduckhmt146.se.work@gmail.com
-summary: Backend Software Engineer in Ho Chi Minh City with 3 years of experience building distributed systems, data pipelines and high-throughput platforms at Axon and Zalopay.
+summary: Backend Software Engineer in Ho Chi Minh City with over 3 years of experience building distributed systems, data pipelines and high-throughput platforms at Axon and Zalopay.
 
 stats:
   - { value: "20M+", label: "reports supported by a submission state machine" }
