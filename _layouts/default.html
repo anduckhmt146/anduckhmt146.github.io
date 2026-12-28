@@ -1,22 +1,37 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>{% if page.category %}{{ page.category | replace: "-", " " | capitalize }} – {% elsif page.title %}{{ page.title }} – {% endif %}{{ site.name }}</title>
+    <title>
+      {% if page.category %}{{ page.category | replace: "-", " " | capitalize }}
+      – {% elsif page.title %}{{ page.title }} – {% endif %}{{ site.name }}
+    </title>
     {% include meta.html %}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
     <link rel="stylesheet" href="{{ site.baseurl }}/style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="{{ site.baseurl }}/feed.xml" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="{{ site.name }}"
+      href="{{ site.baseurl }}/feed.xml" />
   </head>
 
   <body>
-    {% include header.html %}
-
-    {% unless page.layout == 'post' or page.permalink == '/' or page.permalink == '/portfolio/' %}
-    <div class="tagline">Innovation based on Principles, be a high-contextual thinker and an articulate engineer</div>
+    {% include header.html %} {% unless page.layout == 'post' or page.permalink
+    == '/' or page.permalink == '/portfolio/' %}
+    <div class="tagline">
+      Innovation based on Principles, be a high-contextual thinker and an
+      articulate engineer
+    </div>
     {% endunless %}
 
     <div id="pdf-modal-overlay" class="pdf-modal-overlay" aria-hidden="true">
@@ -24,48 +39,166 @@
         <div class="pdf-modal-header">
           <h3>CV / Resume</h3>
           <span class="pdf-actions">
-            <a class="btn btn--sm" id="pdf-open" href="{{ site.baseurl }}/images/Backend_Software_Engineer_Nguyen_Duc_An.pdf" target="_blank" rel="noopener">Open ↗</a>
-            <a class="btn btn--sm" href="{{ site.baseurl }}/images/Backend_Software_Engineer_Nguyen_Duc_An.pdf" download>Download</a>
+            <a
+              class="btn btn--sm"
+              id="pdf-open"
+              href="{{ site.baseurl }}/images/Resume_Nguyen_Duc_An.pdf"
+              target="_blank"
+              rel="noopener"
+              >Open ↗</a
+            >
+            <a
+              class="btn btn--sm"
+              href="{{ site.baseurl }}/images/Resume_Nguyen_Duc_An.pdf"
+              download
+              >Download</a
+            >
           </span>
-          <button type="button" class="pdf-modal-close" id="pdf-modal-close" aria-label="Close">×</button>
+          <button
+            type="button"
+            class="pdf-modal-close"
+            id="pdf-modal-close"
+            aria-label="Close">
+            ×
+          </button>
         </div>
-        <div class="pdf-modal-body"><iframe id="pdf-viewer-iframe" src="" title="CV PDF"></iframe><div id="pdf-pages" class="pdf-pages" hidden></div></div>
+        <div class="pdf-modal-body">
+          <iframe id="pdf-viewer-iframe" src="" title="CV PDF"></iframe>
+          <div id="pdf-pages" class="pdf-pages" hidden></div>
+        </div>
       </div>
     </div>
 
     {% assign fl = site.footer-links %}
     <div id="social-modal-overlay" class="pdf-modal-overlay" aria-hidden="true">
-      <div class="pdf-modal social-modal" role="dialog" aria-label="Connect with me">
-        <div class="pdf-modal-header"><h3>Connect with me</h3><button type="button" class="pdf-modal-close" id="social-modal-close" aria-label="Close">×</button></div>
+      <div
+        class="pdf-modal social-modal"
+        role="dialog"
+        aria-label="Connect with me">
+        <div class="pdf-modal-header">
+          <h3>Connect with me</h3>
+          <button
+            type="button"
+            class="pdf-modal-close"
+            id="social-modal-close"
+            aria-label="Close">
+            ×
+          </button>
+        </div>
         <div class="social-body">
           <div class="social-list">
-            {% if fl.email %}<button class="social-item" type="button" data-qr="#b3261e,#8c1d18" data-colors="#ea4335,#fbbc05" data-icon="fa-solid fa-envelope" data-url="mailto:{{ fl.email }}?subject=Hello%20from%20your%20blog"><i class="fa-solid fa-envelope"></i><span><strong>Email</strong><small>{{ fl.email }}</small></span><a class="go" href="mailto:{{ fl.email }}">Open</a></button>{% endif %}
-            {% if fl.linkedin %}<button class="social-item" type="button" data-qr="#0a66c2,#004182" data-colors="#0a66c2,#378fe9" data-icon="fa-brands fa-linkedin" data-url="https://www.linkedin.com/in/{{ fl.linkedin }}"><i class="fa-brands fa-linkedin"></i><span><strong>LinkedIn</strong><small>in/{{ fl.linkedin }}</small></span><a class="go" href="https://www.linkedin.com/in/{{ fl.linkedin }}" target="_blank" rel="noopener">Open</a></button>{% endif %}
-            {% if fl.github %}<button class="social-item" type="button" data-qr="#24292f,#4b3a78" data-colors="#24292f,#6e5494" data-icon="fa-brands fa-github" data-url="https://github.com/{{ fl.github }}"><i class="fa-brands fa-github"></i><span><strong>GitHub</strong><small>{{ fl.github }}</small></span><a class="go" href="https://github.com/{{ fl.github }}" target="_blank" rel="noopener">Open</a></button>{% endif %}
-            {% if fl.facebook %}<button class="social-item" type="button" data-qr="#1259c3,#0a3a8a" data-colors="#1877f2,#0a4fc4" data-icon="fa-brands fa-facebook" data-url="https://www.facebook.com/{{ fl.facebook }}"><i class="fa-brands fa-facebook"></i><span><strong>Facebook</strong><small>{{ fl.facebook }}</small></span><a class="go" href="https://www.facebook.com/{{ fl.facebook }}" target="_blank" rel="noopener">Open</a></button>{% endif %}
-            {% if fl.instagram %}<button class="social-item" type="button" data-qr="#c2185b,#833ab4,#4a3fb5" data-colors="#f58529,#dd2a7b,#8134af" data-icon="fa-brands fa-instagram" data-url="https://instagram.com/{{ fl.instagram }}"><i class="fa-brands fa-instagram"></i><span><strong>Instagram</strong><small>@{{ fl.instagram }}</small></span><a class="go" href="https://instagram.com/{{ fl.instagram }}" target="_blank" rel="noopener">Open</a></button>{% endif %}
+            {% if fl.email %}<button
+              class="social-item"
+              type="button"
+              data-qr="#b3261e,#8c1d18"
+              data-colors="#ea4335,#fbbc05"
+              data-icon="fa-solid fa-envelope"
+              data-url="mailto:{{ fl.email }}?subject=Hello%20from%20your%20blog">
+              <i class="fa-solid fa-envelope"></i
+              ><span><strong>Email</strong><small>{{ fl.email }}</small></span
+              ><a class="go" href="mailto:{{ fl.email }}">Open</a></button
+            >{% endif %} {% if fl.linkedin %}<button
+              class="social-item"
+              type="button"
+              data-qr="#0a66c2,#004182"
+              data-colors="#0a66c2,#378fe9"
+              data-icon="fa-brands fa-linkedin"
+              data-url="https://www.linkedin.com/in/{{ fl.linkedin }}">
+              <i class="fa-brands fa-linkedin"></i
+              ><span
+                ><strong>LinkedIn</strong
+                ><small>in/{{ fl.linkedin }}</small></span
+              ><a
+                class="go"
+                href="https://www.linkedin.com/in/{{ fl.linkedin }}"
+                target="_blank"
+                rel="noopener"
+                >Open</a
+              ></button
+            >{% endif %} {% if fl.github %}<button
+              class="social-item"
+              type="button"
+              data-qr="#24292f,#4b3a78"
+              data-colors="#24292f,#6e5494"
+              data-icon="fa-brands fa-github"
+              data-url="https://github.com/{{ fl.github }}">
+              <i class="fa-brands fa-github"></i
+              ><span><strong>GitHub</strong><small>{{ fl.github }}</small></span
+              ><a
+                class="go"
+                href="https://github.com/{{ fl.github }}"
+                target="_blank"
+                rel="noopener"
+                >Open</a
+              ></button
+            >{% endif %} {% if fl.facebook %}<button
+              class="social-item"
+              type="button"
+              data-qr="#1259c3,#0a3a8a"
+              data-colors="#1877f2,#0a4fc4"
+              data-icon="fa-brands fa-facebook"
+              data-url="https://www.facebook.com/{{ fl.facebook }}">
+              <i class="fa-brands fa-facebook"></i
+              ><span
+                ><strong>Facebook</strong><small>{{ fl.facebook }}</small></span
+              ><a
+                class="go"
+                href="https://www.facebook.com/{{ fl.facebook }}"
+                target="_blank"
+                rel="noopener"
+                >Open</a
+              ></button
+            >{% endif %} {% if fl.instagram %}<button
+              class="social-item"
+              type="button"
+              data-qr="#c2185b,#833ab4,#4a3fb5"
+              data-colors="#f58529,#dd2a7b,#8134af"
+              data-icon="fa-brands fa-instagram"
+              data-url="https://instagram.com/{{ fl.instagram }}">
+              <i class="fa-brands fa-instagram"></i
+              ><span
+                ><strong>Instagram</strong
+                ><small>@{{ fl.instagram }}</small></span
+              ><a
+                class="go"
+                href="https://instagram.com/{{ fl.instagram }}"
+                target="_blank"
+                rel="noopener"
+                >Open</a
+              ></button
+            >{% endif %}
           </div>
-          <div class="social-qr"><div class="qr-box" id="qr-box"></div><div id="qr-label">Select a link to show its QR code</div></div>
+          <div class="social-qr">
+            <div class="qr-box" id="qr-box"></div>
+            <div id="qr-label">Select a link to show its QR code</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div id="main" role="main" class="container" >
-      {{ content }}
-    </div>
+    <div id="main" role="main" class="container">{{ content }}</div>
 
-    <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+    <button class="icon-btn to-top" type="button" aria-label="Back to top">
+      ↑
+    </button>
 
     {% include analytics.html %}
 
     <script>
-      window.SITE = { baseurl: '{{ site.baseurl }}', pdf: '{{ site.baseurl }}/images/Backend_Software_Engineer_Nguyen_Duc_An.pdf' };
+      window.SITE = {
+        baseurl: '{{ site.baseurl }}',
+        pdf: '{{ site.baseurl }}/images/Resume_Nguyen_Duc_An.pdf',
+      };
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+      defer></script>
     <script src="{{ site.baseurl }}/assets/js/site.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js"></script>
-    <script type="module" src="{{ site.baseurl }}/assets/js/mermaid-init.mjs"></script>
+    <script
+      type="module"
+      src="{{ site.baseurl }}/assets/js/mermaid-init.mjs"></script>
   </body>
 </html>
